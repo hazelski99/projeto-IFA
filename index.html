@@ -3,96 +3,842 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VisionCare - Acessibilidade Visual</title>
+
+    <meta
+        name="description"
+        content="Visão Oculta - acessibilidade, inclusão, educação e tecnologia para transformar vidas."
+    >
+
+    <title>Visão Oculta | Acessibilidade e Inclusão</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
+
 <body>
 
-<header>
+    <!-- ==================================================
+         CABEÇALHO
+    ================================================== -->
 
-<div class="topo">
-<h1>VisionCare</h1>
-<h3>Tecnologia e inclusão para todas as pessoas</h3>
-</div>
+    <header class="header" id="inicio">
 
-<nav>
+        <div class="header-container">
 
-<button onclick="inicio()">🏠 Início</button>
+            <!-- LOGO VISÃO OCULTA -->
 
-<button onclick="ativarMiopia()">Miopia</button>
+            <a
+                href="#inicio"
+                class="logo"
+                aria-label="Visão Oculta - Página inicial"
+            >
 
-<button onclick="ativarAstigmatismo()">Astigmatismo</button>
+                <div class="logo-mark" aria-hidden="true">
 
-<button onclick="ativarCego()">Pessoa Cega</button>
+                    <span class="eye-shape"></span>
 
-<button onclick="modoClaro()">☀️ Claro</button>
+                    <div class="braille-dots">
 
-<button onclick="modoEscuro()">🌙 Escuro</button>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
 
-<button onclick="minimizar()">🗕 Minimizar</button>
+                    </div>
 
-<button onclick="sair()">❌ Sair</button>
+                </div>
 
-</nav>
+                <span class="logo-text">
+                    VISÃO<br>
+                    <strong>OCULTA</strong>
+                </span>
 
-</header>
+            </a>
 
-<main>
 
-<section class="banner">
+            <!-- MENU MOBILE -->
 
-<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1200"
-alt="Pessoa utilizando recursos de acessibilidade">
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+            >
 
-</section>
+                <span></span>
+                <span></span>
+                <span></span>
 
-<section>
+            </button>
 
-<h2>Bem-vindo</h2>
 
-<p id="fala">
-Este site foi desenvolvido para oferecer uma experiência acessível para pessoas com diferentes tipos de deficiência visual.
-</p>
+            <!-- NAVEGAÇÃO -->
 
-</section>
+            <nav class="nav" id="nav">
 
-<section class="dados">
+                <a href="#inicio">
+                    INÍCIO
+                </a>
 
-<h2>Dados Mundiais</h2>
+                <a href="#sobre">
+                    SOBRE NÓS
+                </a>
 
-<p>
+                <a href="#acessibilidade">
+                    ACESSIBILIDADE
+                </a>
 
-👁️ Aproximadamente <b>43 milhões</b> de pessoas são cegas no mundo.
+                <a href="#braille">
+                    BRAILLE
+                </a>
 
-</p>
+                <a href="#noticias">
+                    NOTÍCIAS
+                </a>
 
-<p>
+                <a href="#contato">
+                    CONTATO
+                </a>
 
-👓 Mais de <b>295 milhões</b> possuem deficiência visual moderada ou grave
+                <a
+                    href="#faca-parte"
+                    class="nav-button"
+                >
+                    COMO AJUDAR
+                </a>
 
-</p>
+            </nav>
 
-<p>
+        </div>
 
-🌍 Estima-se que mais de <b>2,2 bilhões</b> de pessoas convivam com algum problema de visão.
+    </header>
 
-</p>
 
-</section>
 
-</main>
+    <!-- ==================================================
+         CONTEÚDO PRINCIPAL
+    ================================================== -->
 
-<footer>
+    <main>
 
-<p>
-VisionCare © 2026 - Desenvolvido para promover inclusão e acessibilidade.
-</p>
 
-</footer>
+        <!-- ==================================================
+             HERO
+        ================================================== -->
 
-<script src="script.js"></script>
+        <section class="hero" id="sobre">
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85"
+                    alt="Estudantes participando de uma atividade educacional"
+                >
+
+            </div>
+
+
+            <div class="hero-content">
+
+                <span class="small-title">
+                    INCLUSÃO E ACESSIBILIDADE
+                </span>
+
+                <h1>
+
+                    UM FUTURO MAIS
+
+                    <strong>
+                        INCLUSIVO
+                    </strong>
+
+                    PARA TODOS
+
+                </h1>
+
+
+                <p>
+
+                    A Visão Oculta trabalha para ampliar
+                    o acesso à educação, cultura,
+                    informação e tecnologia para pessoas
+                    com deficiência visual.
+
+                </p>
+
+
+                <a
+                    href="#acessibilidade"
+                    class="button"
+                >
+                    SAIBA MAIS
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             BANNER DE CURSOS
+        ================================================== -->
+
+        <section class="course-banner">
+
+            <div class="course-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=85"
+                    alt="Pessoa estudando usando um computador"
+                >
+
+            </div>
+
+
+            <div class="course-text">
+
+                <span>
+                    APRENDA E TRANSFORME
+                </span>
+
+                <h2>
+                    Conheça nossa
+                    plataforma de cursos
+                </h2>
+
+                <p>
+                    Conteúdos desenvolvidos para ampliar
+                    conhecimentos sobre inclusão,
+                    acessibilidade e educação.
+                </p>
+
+            </div>
+
+
+            <a
+                href="#contato"
+                class="course-button"
+            >
+                CLIQUE E ACESSE
+            </a>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             ACESSIBILIDADE
+        ================================================== -->
+
+        <section
+            class="accessibility"
+            id="acessibilidade"
+        >
+
+            <div class="access-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=85"
+                    alt="Jovem utilizando tecnologia para estudar"
+                >
+
+
+                <div class="access-icon icon-one">
+                    ♿
+                </div>
+
+                <div class="access-icon icon-two">
+                    ◉
+                </div>
+
+                <div class="access-icon icon-three">
+                    ♪
+                </div>
+
+            </div>
+
+
+            <div class="access-content">
+
+                <span class="section-label">
+                    ACESSIBILIDADE
+                </span>
+
+
+                <h2>
+                    SOLUÇÕES EM
+                    ACESSIBILIDADE
+                </h2>
+
+
+                <p>
+
+                    Desenvolvemos materiais, serviços
+                    e soluções acessíveis para tornar
+                    empresas, escolas e espaços culturais
+                    mais inclusivos.
+
+                </p>
+
+
+                <p class="highlight">
+
+                    Conecte-se com nossos especialistas
+                    e transforme sua organização.
+
+                </p>
+
+
+                <div class="access-links">
+
+                    <a href="#contato">
+                        Audiovisual
+                    </a>
+
+                    <a href="#contato">
+                        Materiais em Braille
+                    </a>
+
+                    <a href="#contato">
+                        Consultoria em Acessibilidade
+                    </a>
+
+                    <a href="#contato">
+                        Formação e Capacitação
+                    </a>
+
+                    <a href="#contato">
+                        Conteúdo Digital
+                    </a>
+
+                </div>
+
+
+                <a
+                    href="#contato"
+                    class="button dark"
+                >
+                    SAIBA MAIS
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             BRAILLE
+        ================================================== -->
+
+        <section
+            class="braille"
+            id="braille"
+        >
+
+            <div class="braille-background">
+
+                <img
+                    src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1800&q=85"
+                    alt="Pessoa estudando e lendo material educacional"
+                >
+
+            </div>
+
+
+            <div class="braille-overlay"></div>
+
+
+            <div class="braille-content">
+
+                <div class="braille-quote">
+
+                    <p>
+
+                        “A educação é uma das ferramentas
+                        mais importantes para transformar
+                        oportunidades em possibilidades.”
+
+                    </p>
+
+
+                    <strong>
+                        EDUCAÇÃO E INCLUSÃO
+                    </strong>
+
+                </div>
+
+
+                <div class="braille-main">
+
+                    <h2>
+
+                        CADA PESSOA MERECE
+
+                        <span>
+                            EXPLORAR O MUNDO
+                        </span>
+
+                        À SUA MANEIRA.
+
+                    </h2>
+
+
+                    <div class="yellow-text">
+
+                        A ACESSIBILIDADE AJUDA
+                        A TORNAR ISSO POSSÍVEL.
+
+                    </div>
+
+
+                    <p>
+
+                        Recursos acessíveis permitem que
+                        crianças, jovens e adultos tenham
+                        acesso à informação, à educação
+                        e à cultura.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             FAÇA PARTE
+        ================================================== -->
+
+        <section
+            class="join"
+            id="faca-parte"
+        >
+
+            <div class="join-header">
+
+                <span>
+                    PARTICIPE
+                </span>
+
+                <h2>
+                    FAÇA PARTE
+                </h2>
+
+                <p>
+                    Você pode fazer a diferença na vida
+                    de quem precisa.
+                </p>
+
+            </div>
+
+
+            <div class="cards">
+
+
+                <!-- CARD 1 -->
+
+                <article class="card purple">
+
+                    <div class="card-icon">
+                        ♥
+                    </div>
+
+                    <h3>
+                        MANTENEDOR
+                    </h3>
+
+                    <p>
+
+                        Apoie continuamente nossos
+                        projetos e iniciativas.
+
+                    </p>
+
+                    <a href="#contato">
+                        SAIBA MAIS →
+                    </a>
+
+                </article>
+
+
+
+                <!-- CARD 2 -->
+
+                <article class="card pink">
+
+                    <div class="card-icon">
+                        +
+                    </div>
+
+                    <h3>
+                        CONTRIBUA
+                    </h3>
+
+                    <p>
+
+                        Faça uma contribuição e ajude
+                        a ampliar nossas ações.
+
+                    </p>
+
+                    <a href="#contato">
+                        SAIBA MAIS →
+                    </a>
+
+                </article>
+
+
+
+                <!-- CARD 3 -->
+
+                <article class="card orange">
+
+                    <div class="card-icon">
+                        $
+                    </div>
+
+                    <h3>
+                        COMO DOAR
+                    </h3>
+
+                    <p>
+
+                        Encontre uma forma simples
+                        de contribuir.
+
+                    </p>
+
+                    <a href="#contato">
+                        SAIBA MAIS →
+                    </a>
+
+                </article>
+
+
+
+                <!-- CARD 4 -->
+
+                <article class="card green">
+
+                    <div class="card-icon">
+                        ★
+                    </div>
+
+                    <h3>
+                        VOLUNTARIADO
+                    </h3>
+
+                    <p>
+
+                        Use seu tempo e conhecimento
+                        para transformar vidas.
+
+                    </p>
+
+                    <a href="#contato">
+                        SAIBA MAIS →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             NOTÍCIAS
+        ================================================== -->
+
+        <section
+            class="news"
+            id="noticias"
+        >
+
+            <div class="section-title">
+
+                <span>
+                    ACOMPANHE
+                </span>
+
+                <h2>
+                    NOSSAS NOTÍCIAS
+                </h2>
+
+            </div>
+
+
+            <div class="news-grid">
+
+
+                <article class="news-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=85"
+                        alt="Livros em uma biblioteca"
+                    >
+
+                    <div>
+
+                        <span>
+                            EDUCAÇÃO
+                        </span>
+
+                        <h3>
+                            Educação acessível
+                            transforma vidas
+                        </h3>
+
+                        <a href="#">
+                            LER MAIS →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="news-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85"
+                        alt="Pessoas trabalhando juntas"
+                    >
+
+                    <div>
+
+                        <span>
+                            INCLUSÃO
+                        </span>
+
+                        <h3>
+                            Construindo ambientes
+                            mais inclusivos
+                        </h3>
+
+                        <a href="#">
+                            LER MAIS →
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="news-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85"
+                        alt="Pessoa utilizando um computador"
+                    >
+
+                    <div>
+
+                        <span>
+                            TECNOLOGIA
+                        </span>
+
+                        <h3>
+                            Tecnologia e acessibilidade
+                        </h3>
+
+                        <a href="#">
+                            LER MAIS →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==================================================
+         RODAPÉ
+    ================================================== -->
+
+    <footer
+        class="footer"
+        id="contato"
+    >
+
+        <div class="footer-container">
+
+
+            <!-- LOGO -->
+
+            <div class="footer-logo">
+
+                <a
+                    href="#inicio"
+                    class="logo"
+                    aria-label="Visão Oculta - Página inicial"
+                >
+
+                    <div
+                        class="logo-mark"
+                        aria-hidden="true"
+                    >
+
+                        <span class="eye-shape"></span>
+
+                        <div class="braille-dots">
+
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="logo-text">
+
+                        VISÃO<br>
+
+                        <strong>
+                            OCULTA
+                        </strong>
+
+                    </span>
+
+                </a>
+
+
+                <p>
+
+                    Construindo um futuro mais
+                    acessível, inclusivo e igualitário.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- NAVEGAÇÃO -->
+
+            <div class="footer-column">
+
+                <h3>
+                    NAVEGAÇÃO
+                </h3>
+
+                <a href="#inicio">
+                    Início
+                </a>
+
+                <a href="#sobre">
+                    Sobre nós
+                </a>
+
+                <a href="#acessibilidade">
+                    Acessibilidade
+                </a>
+
+                <a href="#braille">
+                    Braille
+                </a>
+
+            </div>
+
+
+
+            <!-- PARTICIPE -->
+
+            <div class="footer-column">
+
+                <h3>
+                    PARTICIPE
+                </h3>
+
+                <a href="#faca-parte">
+                    Como ajudar
+                </a>
+
+                <a href="#faca-parte">
+                    Voluntariado
+                </a>
+
+                <a href="#faca-parte">
+                    Contribua
+                </a>
+
+            </div>
+
+
+
+            <!-- CONTATO -->
+
+            <div class="footer-column">
+
+                <h3>
+                    CONTATO
+                </h3>
+
+                <a href="mailto:contato@visaooculta.com">
+                    E-mail
+                </a>
+
+                <a href="#">
+                    Redes sociais
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © <span id="year"></span>
+                Visão Oculta.
+                Todos os direitos reservados.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
 
 </body>
 

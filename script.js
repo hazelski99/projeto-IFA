@@ -1,115 +1,234 @@
-// TalkBack usando voz do navegador
+/* ==================================================
+   VISÃO OCULTA
+   JavaScript principal
+================================================== */
 
-function falar(texto){
 
-const voz = new SpeechSynthesisUtterance(texto);
+/* ==================================================
+   MENU MOBILE
+================================================== */
 
-voz.lang="pt-BR";
+const menuButton =
+    document.getElementById("menuButton");
 
-speechSynthesis.cancel();
+const nav =
+    document.getElementById("nav");
 
-speechSynthesis.speak(voz);
 
-}
+if (menuButton && nav) {
 
-window.onload=function(){
+    menuButton.addEventListener(
+        "click",
+        () => {
 
-falar("Bem vindo ao Vision Care. Utilize os botões para alterar o modo de visualização.");
+            nav.classList.toggle("active");
 
-}
+            const aberto =
+                nav.classList.contains("active");
 
-// Início
+            menuButton.setAttribute(
+                "aria-expanded",
+                aberto
+            );
 
-function inicio(){
+        }
+    );
 
-document.body.className="";
 
-falar("Página inicial");
+    /* Fecha o menu ao clicar */
 
-}
+    const navLinks =
+        nav.querySelectorAll("a");
 
-// Miopia
 
-function ativarMiopia(){
+    navLinks.forEach(link => {
 
-document.body.className="miopia";
+        link.addEventListener(
+            "click",
+            () => {
 
-falar("Modo para pessoas com miopia ativado.");
+                nav.classList.remove(
+                    "active"
+                );
 
-}
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
-// Astigmatismo
+            }
+        );
 
-function ativarAstigmatismo(){
-
-document.body.className="astigmatismo";
-
-falar("Modo para pessoas com astigmatismo ativado.");
-
-}
-
-// Pessoa Cega
-
-function ativarCego(){
-
-document.body.className="cego";
-
-falar("Modo para pessoas cegas ativado.");
-
-}
-
-// Claro
-
-function modoClaro(){
-
-document.body.classList.remove("dark");
-
-falar("Modo claro.");
+    });
 
 }
 
-// Escuro
 
-function modoEscuro(){
 
-document.body.classList.add("dark");
+/* ==================================================
+   ANIMAÇÃO DOS ELEMENTOS
+================================================== */
 
-falar("Modo escuro.");
+const elementos =
+    document.querySelectorAll(
+        ".hero-content, " +
+        ".course-banner, " +
+        ".access-content, " +
+        ".braille-content, " +
+        ".card, " +
+        ".news-card"
+    );
+
+
+elementos.forEach(elemento => {
+
+    elemento.classList.add("reveal");
+
+});
+
+
+
+const observer =
+    new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (
+                    entry.isIntersecting
+                ) {
+
+                    entry.target.classList.add(
+                        "visible"
+                    );
+
+                    observer.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.15
+        }
+
+    );
+
+
+elementos.forEach(elemento => {
+
+    observer.observe(elemento);
+
+});
+
+
+
+/* ==================================================
+   ANO AUTOMÁTICO
+================================================== */
+
+const year =
+    document.getElementById("year");
+
+
+if (year) {
+
+    year.textContent =
+        new Date().getFullYear();
 
 }
 
-// Minimizar
 
-function minimizar(){
 
-alert("Para minimizar utilize o botão da janela do navegador.");
+/* ==================================================
+   EFEITO DO HEADER AO ROLAR
+================================================== */
 
-falar("Função minimizar.");
+const header =
+    document.querySelector(".header");
 
-}
 
-// Sair
+window.addEventListener(
+    "scroll",
+    () => {
 
-function sair(){
+        if (
+            window.scrollY > 50
+        ) {
 
-falar("Saindo do site.");
+            header.classList.add(
+                "scrolled"
+            );
 
-setTimeout(function(){
+        } else {
 
-window.close();
+            header.classList.remove(
+                "scrolled"
+            );
 
-},1500);
+        }
 
-}
+    }
+);
 
-// Fala quando clicar em qualquer botão
 
-document.addEventListener("click",function(e){
 
-if(e.target.tagName==="BUTTON"){
+/* ==================================================
+   FECHAR MENU AO REDIMENSIONAR
+================================================== */
 
-falar(e.target.innerText);
+window.addEventListener(
+    "resize",
+    () => {
 
-}
+        if (
+            window.innerWidth > 800
+        ) {
+
+            nav.classList.remove(
+                "active"
+            );
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    }
+);
+
+
+
+/* ==================================================
+   LINKS "LER MAIS"
+================================================== */
+
+const newsLinks =
+    document.querySelectorAll(
+        ".news-card a"
+    );
+
+
+newsLinks.forEach(link => {
+
+    link.addEventListener(
+        "click",
+        event => {
+
+            event.preventDefault();
+
+            alert(
+                "Em breve teremos mais conteúdos para você!"
+            );
+
+        }
+    );
 
 });

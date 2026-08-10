@@ -1,176 +1,1820 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial, Helvetica, sans-serif;
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
 
-background:#f4f4f4;
-color:#222;
-transition:.4s;
-
+html {
+    scroll-behavior: smooth;
 }
 
-header{
 
-background:#005a9c;
-color:white;
-padding:20px;
+body {
+    font-family: "Montserrat", sans-serif;
 
+    color: #111;
+
+    background: #fff;
+
+    overflow-x: hidden;
 }
 
-.topo{
 
-text-align:center;
-margin-bottom:20px;
+img {
+    width: 100%;
 
+    display: block;
 }
 
-nav{
 
-display:flex;
-justify-content:center;
-gap:10px;
-flex-wrap:wrap;
+a {
+    color: inherit;
 
+    text-decoration: none;
 }
 
-button{
 
-padding:12px 20px;
-border:none;
-border-radius:8px;
-cursor:pointer;
-background:#ffffff;
-font-weight:bold;
-transition:.3s;
+/* ==================================================
+   CORES
+================================================== */
 
-}
+:root {
 
-button:hover{
+    --yellow: #ffd600;
 
-background:#ffd700;
+    --yellow-light: #ffdc4d;
 
-}
+    --purple: #71359b;
 
-.banner{
+    --purple-dark: #542477;
 
-text-align:center;
-margin:30px;
+    --pink: #d51b78;
 
-}
+    --orange: #ed9200;
 
-.banner img{
+    --green: #168c32;
 
-width:70%;
-border-radius:15px;
-box-shadow:0px 0px 15px gray;
+    --black: #111111;
+
+    --white: #ffffff;
+
+    --light: #f5f5f5;
 
 }
 
-section{
 
-padding:25px;
+/* ==================================================
+   TIPOGRAFIA
+================================================== */
 
-}
+h1,
+h2,
+h3,
+.section-label,
+.small-title,
+.logo-text,
+.nav a,
+.button,
+.card h3,
+.braille-main {
 
-h2{
-
-margin-bottom:15px;
-
-}
-
-.dados{
-
-background:#e9f2ff;
-border-radius:10px;
-margin:20px;
-
-}
-
-footer{
-
-background:#005a9c;
-color:white;
-text-align:center;
-padding:20px;
-margin-top:40px;
+    font-family: "Barlow Condensed", sans-serif;
 
 }
 
-/* MODO ESCURO */
 
-.dark{
+/* ==================================================
+   HEADER
+================================================== */
 
-background:#121212;
-color:white;
+.header {
 
-}
+    width: 100%;
 
-.dark header{
+    background: #fff;
 
-background:black;
+    position: sticky;
 
-}
+    top: 0;
 
-.dark footer{
+    z-index: 1000;
 
-background:black;
-
-}
-
-.dark .dados{
-
-background:#222;
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.08);
 
 }
 
-/* MIÓPIA */
 
-.miopia{
+.header-container {
 
-font-size:24px;
-line-height:2;
+    width: min(1200px, 92%);
 
-}
+    min-height: 92px;
 
-.miopia button{
+    margin: auto;
 
-font-size:20px;
+    display: flex;
 
-}
+    align-items: center;
 
-/* ASTIGMATISMO */
+    justify-content: space-between;
 
-.astigmatismo{
-
-filter:contrast(130%);
-letter-spacing:2px;
+    gap: 30px;
 
 }
 
-.astigmatismo main{
 
-column-count:3;
-column-gap:40px;
+/* ==================================================
+   LOGO VISÃO OCULTA
+================================================== */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
 
 }
 
-/* CEGO */
 
-.cego{
+.logo-mark {
 
-background:black;
-color:yellow;
-font-size:30px;
+    width: 58px;
+
+    height: 48px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--yellow);
+
+    border: 3px solid #111;
+
+    border-radius: 50% 50% 45% 45%;
 
 }
 
-.cego button{
 
-font-size:25px;
-padding:18px;
+.eye-shape {
+
+    width: 32px;
+
+    height: 18px;
+
+    position: relative;
+
+    border: 4px solid var(--purple);
+
+    border-radius: 70% 10% 70% 10%;
+
+    transform: rotate(45deg);
+
+}
+
+
+.eye-shape::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+
+    height: 8px;
+
+    background: #111;
+
+    border-radius: 50%;
+
+    top: 1px;
+
+    left: 8px;
+
+}
+
+
+.braille-dots {
+
+    position: absolute;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 5px);
+
+    gap: 4px;
+
+    right: -5px;
+
+    bottom: -7px;
+
+}
+
+
+.braille-dots i {
+
+    width: 5px;
+
+    height: 5px;
+
+    background: var(--pink);
+
+    border-radius: 50%;
+
+}
+
+
+.logo-text {
+
+    font-size: 21px;
+
+    line-height: .85;
+
+    font-weight: 500;
+
+}
+
+
+.logo-text strong {
+
+    color: var(--purple);
+
+    font-weight: 700;
+
+}
+
+
+/* ==================================================
+   MENU
+================================================== */
+
+.nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+
+}
+
+
+.nav a {
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: .3s;
+
+}
+
+
+.nav a:hover {
+
+    color: var(--purple);
+
+}
+
+
+.nav-button {
+
+    background: #000;
+
+    color: #fff !important;
+
+    padding: 14px 20px;
+
+    border-radius: 4px;
+
+}
+
+
+.nav-button:hover {
+
+    background: var(--purple);
+
+}
+
+
+/* ==================================================
+   MENU MOBILE
+================================================== */
+
+.menu-button {
+
+    display: none;
+
+    width: 45px;
+
+    height: 45px;
+
+    background: var(--yellow);
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    padding: 8px;
+
+}
+
+
+.menu-button span {
+
+    width: 100%;
+
+    height: 3px;
+
+    display: block;
+
+    background: #111;
+
+    margin: 5px 0;
+
+}
+
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero {
+
+    min-height: 650px;
+
+    display: grid;
+
+    grid-template-columns: 50% 50%;
+
+}
+
+
+.hero-image {
+
+    overflow: hidden;
+
+}
+
+
+.hero-image img {
+
+    height: 100%;
+
+    min-height: 650px;
+
+    object-fit: cover;
+
+    transition: transform .7s;
+
+}
+
+
+.hero:hover .hero-image img {
+
+    transform: scale(1.03);
+
+}
+
+
+.hero-content {
+
+    background: var(--purple);
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 70px;
+
+}
+
+
+.small-title {
+
+    color: var(--yellow);
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.hero h1 {
+
+    font-size: clamp(55px, 5vw, 82px);
+
+    line-height: .9;
+
+    margin-bottom: 30px;
+
+}
+
+
+.hero h1 strong {
+
+    display: block;
+
+    color: var(--yellow);
+
+}
+
+
+.hero p {
+
+    max-width: 600px;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* ==================================================
+   BOTÕES
+================================================== */
+
+.button {
+
+    width: fit-content;
+
+    background: #000;
+
+    color: #fff;
+
+    padding: 17px 28px;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    border-radius: 4px;
+
+    transition: .3s;
+
+}
+
+
+.button:hover {
+
+    background: var(--yellow);
+
+    color: #111;
+
+    transform: translateY(-3px);
+
+}
+
+
+.button.dark {
+
+    margin-top: 25px;
+
+}
+
+
+/* ==================================================
+   BANNER DE CURSOS
+================================================== */
+
+.course-banner {
+
+    width: min(980px, 90%);
+
+    min-height: 165px;
+
+    margin: 45px auto 75px;
+
+    background: var(--yellow);
+
+    border-radius: 0 0 18px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+}
+
+
+.course-image {
+
+    width: 230px;
+
+    height: 165px;
+
+    flex-shrink: 0;
+
+}
+
+
+.course-image img {
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+.course-text {
+
+    padding: 20px 30px;
+
+    flex: 1;
+
+}
+
+
+.course-text span {
+
+    color: var(--pink);
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+}
+
+
+.course-text h2 {
+
+    font-size: 34px;
+
+    line-height: 1;
+
+    margin: 5px 0;
+
+}
+
+
+.course-text p {
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+}
+
+
+.course-button {
+
+    background: var(--purple);
+
+    color: white;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    padding: 16px 25px;
+
+    margin-right: 30px;
+
+    border-radius: 5px;
+
+    transition: .3s;
+
+}
+
+
+.course-button:hover {
+
+    background: #000;
+
+}
+
+
+/* ==================================================
+   ACESSIBILIDADE
+================================================== */
+
+.accessibility {
+
+    display: grid;
+
+    grid-template-columns: 50% 50%;
+
+    background: var(--yellow-light);
+
+    min-height: 650px;
+
+}
+
+
+.access-image {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+.access-image > img {
+
+    height: 100%;
+
+    min-height: 650px;
+
+    object-fit: cover;
+
+}
+
+
+.access-content {
+
+    padding: 80px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+.section-label {
+
+    color: var(--pink);
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.access-content h2 {
+
+    font-size: clamp(48px, 5vw, 70px);
+
+    line-height: .9;
+
+    margin-bottom: 30px;
+
+}
+
+
+.access-content p {
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    max-width: 650px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.access-content .highlight {
+
+    font-weight: 700;
+
+}
+
+
+.access-links {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    margin-top: 15px;
+
+}
+
+
+.access-links a {
+
+    color: var(--pink);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    text-decoration: underline;
+
+    width: fit-content;
+
+    transition: .3s;
+
+}
+
+
+.access-links a:hover {
+
+    color: var(--purple);
+
+    transform: translateX(7px);
+
+}
+
+
+/* ==================================================
+   ÍCONES
+================================================== */
+
+.access-icon {
+
+    position: absolute;
+
+    width: 75px;
+
+    height: 75px;
+
+    background: #111;
+
+    color: var(--yellow);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 35px;
+
+    border: 3px solid var(--yellow);
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.25);
+
+}
+
+
+.icon-one {
+
+    top: 25%;
+
+    left: 15%;
+
+}
+
+
+.icon-two {
+
+    top: 50%;
+
+    right: 12%;
+
+}
+
+
+.icon-three {
+
+    bottom: 15%;
+
+    left: 20%;
+
+}
+
+
+/* ==================================================
+   BRAILLE
+================================================== */
+
+.braille {
+
+    position: relative;
+
+    min-height: 620px;
+
+    color: white;
+
+    overflow: hidden;
+
+}
+
+
+.braille-background,
+.braille-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+}
+
+
+.braille-background img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+.braille-overlay {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.75),
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.65)
+        );
+
+}
+
+
+.braille-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(1200px, 90%);
+
+    min-height: 620px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 35% 65%;
+
+    align-items: center;
+
+}
+
+
+.braille-quote {
+
+    padding-right: 50px;
+
+}
+
+
+.braille-quote p {
+
+    font-size: 19px;
+
+    line-height: 1.6;
+
+    font-style: italic;
+
+    margin-bottom: 20px;
+
+}
+
+
+.braille-quote strong {
+
+    color: var(--yellow);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 20px;
+
+}
+
+
+.braille-main {
+
+    text-align: right;
+
+}
+
+
+.braille-main h2 {
+
+    font-size: clamp(45px, 5vw, 70px);
+
+    line-height: .95;
+
+    margin-bottom: 15px;
+
+}
+
+
+.braille-main h2 span {
+
+    display: block;
+
+    background: #000;
+
+    color: white;
+
+    width: fit-content;
+
+    margin-left: auto;
+
+    padding: 3px 10px;
+
+}
+
+
+.yellow-text {
+
+    display: inline-block;
+
+    background: var(--yellow);
+
+    color: #111;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    padding: 5px 12px;
+
+    margin: 10px 0 25px;
+
+}
+
+
+.braille-main p {
+
+    max-width: 700px;
+
+    margin-left: auto;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 18px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==================================================
+   FAÇA PARTE
+================================================== */
+
+.join {
+
+    padding: 90px 5%;
+
+    background: #f4f4f4;
+
+}
+
+
+.join-header {
+
+    text-align: center;
+
+    margin-bottom: 50px;
+
+}
+
+
+.join-header span {
+
+    color: var(--pink);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+}
+
+
+.join-header h2 {
+
+    color: var(--purple);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 70px;
+
+    line-height: .9;
+
+    margin: 5px 0 15px;
+
+}
+
+
+.join-header p {
+
+    font-size: 18px;
+
+}
+
+
+.cards {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+}
+
+
+.card {
+
+    min-height: 300px;
+
+    padding: 35px 25px;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    border-radius: 14px;
+
+    transition: .35s;
+
+}
+
+
+.card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.15);
+
+}
+
+
+.card-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: rgba(0,0,0,.2);
+
+    font-size: 28px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.card h3 {
+
+    font-size: 34px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.card p {
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+
+}
+
+
+.card a {
+
+    margin-top: auto;
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+.purple {
+
+    background: var(--purple);
+
+}
+
+
+.pink {
+
+    background: var(--pink);
+
+}
+
+
+.orange {
+
+    background: var(--orange);
+
+}
+
+
+.green {
+
+    background: var(--green);
+
+}
+
+
+/* ==================================================
+   NOTÍCIAS
+================================================== */
+
+.news {
+
+    padding: 100px 5%;
+
+}
+
+
+.section-title {
+
+    max-width: 1200px;
+
+    margin:
+        auto
+        auto
+        50px;
+
+}
+
+
+.section-title span {
+
+    color: var(--pink);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 20px;
+
+}
+
+
+.section-title h2 {
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 65px;
+
+    line-height: .9;
+
+}
+
+
+.news-grid {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+.news-card {
+
+    background: #f5f5f5;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    transition: .3s;
+
+}
+
+
+.news-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.12);
+
+}
+
+
+.news-card img {
+
+    height: 220px;
+
+    object-fit: cover;
+
+}
+
+
+.news-card > div {
+
+    padding: 25px;
+
+}
+
+
+.news-card span {
+
+    color: var(--purple);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-weight: 600;
+
+}
+
+
+.news-card h3 {
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    margin: 12px 0 25px;
+
+}
+
+
+.news-card a {
+
+    color: var(--pink);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-weight: 600;
+
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+.footer {
+
+    background: #111;
+
+    color: white;
+
+}
+
+
+.footer-container {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 70px 5%;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr repeat(3, 1fr);
+
+    gap: 50px;
+
+}
+
+
+.footer-logo p {
+
+    max-width: 350px;
+
+    color: #bbb;
+
+    line-height: 1.7;
+
+    margin-top: 25px;
+
+}
+
+
+.footer-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.footer-column h3 {
+
+    color: var(--yellow);
+
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 23px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.footer-column a {
+
+    color: #ccc;
+
+    transition: .3s;
+
+}
+
+
+.footer-column a:hover {
+
+    color: var(--yellow);
+
+    padding-left: 5px;
+
+}
+
+
+.footer-bottom {
+
+    border-top: 1px solid #333;
+
+    padding: 25px;
+
+    text-align: center;
+
+    color: #999;
+
+    font-size: 13px;
+
+}
+
+
+/* ==================================================
+   ANIMAÇÕES
+================================================== */
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+
+}
+
+
+.reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 1050px) {
+
+    .nav {
+
+        gap: 14px;
+
+    }
+
+
+    .nav a {
+
+        font-size: 14px;
+
+    }
+
+
+    .hero-content {
+
+        padding: 50px;
+
+    }
+
+
+    .access-content {
+
+        padding: 50px;
+
+    }
+
+
+    .cards {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 800px) {
+
+    .header-container {
+
+        min-height: 75px;
+
+    }
+
+
+    .menu-button {
+
+        display: block;
+
+    }
+
+
+    .nav {
+
+        position: absolute;
+
+        top: 75px;
+
+        left: 0;
+
+        width: 100%;
+
+        background: white;
+
+        padding: 20px;
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        box-shadow:
+            0 10px 20px rgba(0,0,0,.1);
+
+    }
+
+
+    .nav.active {
+
+        display: flex;
+
+    }
+
+
+    .nav a {
+
+        padding: 12px;
+
+    }
+
+
+    .nav-button {
+
+        text-align: center;
+
+    }
+
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .hero-image {
+
+        height: 400px;
+
+    }
+
+
+    .hero-image img {
+
+        min-height: 400px;
+
+    }
+
+
+    .hero-content {
+
+        padding: 60px 8%;
+
+    }
+
+
+    .course-banner {
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .course-image {
+
+        width: 180px;
+
+    }
+
+
+    .course-text {
+
+        padding: 20px;
+
+    }
+
+
+    .course-button {
+
+        margin:
+            0
+            20px
+            20px;
+
+    }
+
+
+    .accessibility {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .access-image {
+
+        height: 450px;
+
+    }
+
+
+    .access-image > img {
+
+        min-height: 450px;
+
+    }
+
+
+    .access-content {
+
+        padding: 60px 8%;
+
+    }
+
+
+    .braille-content {
+
+        grid-template-columns: 1fr;
+
+        padding: 70px 0;
+
+    }
+
+
+    .braille-quote {
+
+        padding: 0;
+
+        margin-bottom: 50px;
+
+    }
+
+
+    .braille-main {
+
+        text-align: left;
+
+    }
+
+
+    .braille-main h2 span {
+
+        margin-left: 0;
+
+    }
+
+
+    .braille-main p {
+
+        margin-left: 0;
+
+    }
+
+
+    .news-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .footer-container {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+/* ==================================================
+   CELULAR
+================================================== */
+
+@media (max-width: 550px) {
+
+    .logo-mark {
+
+        width: 48px;
+
+        height: 42px;
+
+    }
+
+
+    .logo-text {
+
+        font-size: 16px;
+
+    }
+
+
+    .hero h1 {
+
+        font-size: 52px;
+
+    }
+
+
+    .course-banner {
+
+        width: 94%;
+
+    }
+
+
+    .course-image {
+
+        width: 100%;
+
+        height: 180px;
+
+    }
+
+
+    .course-text h2 {
+
+        font-size: 30px;
+
+    }
+
+
+    .course-button {
+
+        width:
+            calc(100% - 40px);
+
+        text-align: center;
+
+        margin:
+            0
+            20px
+            20px;
+
+    }
+
+
+    .access-content h2 {
+
+        font-size: 52px;
+
+    }
+
+
+    .access-links a {
+
+        font-size: 19px;
+
+    }
+
+
+    .braille-main h2 {
+
+        font-size: 48px;
+
+    }
+
+
+    .yellow-text {
+
+        font-size: 22px;
+
+    }
+
+
+    .join {
+
+        padding:
+            70px 5%;
+
+    }
+
+
+    .join-header h2 {
+
+        font-size: 55px;
+
+    }
+
+
+    .cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .section-title h2 {
+
+        font-size: 52px;
+
+    }
+
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+    }
 
 }
