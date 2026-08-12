@@ -31,11 +31,18 @@ if (menuButton && nav) {
                 aberto
             );
 
+            menuButton.setAttribute(
+                "aria-label",
+                aberto
+                    ? "Fechar menu"
+                    : "Abrir menu"
+            );
+
         }
     );
 
 
-    /* Fecha o menu ao clicar */
+    /* Fecha o menu ao clicar em um link */
 
     const navLinks =
         nav.querySelectorAll("a");
@@ -56,13 +63,17 @@ if (menuButton && nav) {
                     "false"
                 );
 
+                menuButton.setAttribute(
+                    "aria-label",
+                    "Abrir menu"
+                );
+
             }
         );
 
     });
 
 }
-
 
 
 /* ==================================================
@@ -74,6 +85,9 @@ const elementos =
         ".hero-content, " +
         ".course-banner, " +
         ".access-content, " +
+        ".vision-header, " +
+        ".vision-card, " +
+        ".vision-warning, " +
         ".braille-content, " +
         ".card, " +
         ".news-card"
@@ -87,6 +101,9 @@ elementos.forEach(elemento => {
 });
 
 
+/* ==================================================
+   INTERSECTION OBSERVER
+================================================== */
 
 const observer =
     new IntersectionObserver(
@@ -127,7 +144,6 @@ elementos.forEach(elemento => {
 });
 
 
-
 /* ==================================================
    ANO AUTOMÁTICO
 ================================================== */
@@ -144,7 +160,6 @@ if (year) {
 }
 
 
-
 /* ==================================================
    EFEITO DO HEADER AO ROLAR
 ================================================== */
@@ -153,29 +168,32 @@ const header =
     document.querySelector(".header");
 
 
-window.addEventListener(
-    "scroll",
-    () => {
+if (header) {
 
-        if (
-            window.scrollY > 50
-        ) {
+    window.addEventListener(
+        "scroll",
+        () => {
 
-            header.classList.add(
-                "scrolled"
-            );
+            if (
+                window.scrollY > 50
+            ) {
 
-        } else {
+                header.classList.add(
+                    "scrolled"
+                );
 
-            header.classList.remove(
-                "scrolled"
-            );
+            } else {
+
+                header.classList.remove(
+                    "scrolled"
+                );
+
+            }
 
         }
+    );
 
-    }
-);
-
+}
 
 
 /* ==================================================
@@ -190,20 +208,32 @@ window.addEventListener(
             window.innerWidth > 800
         ) {
 
-            nav.classList.remove(
-                "active"
-            );
+            if (nav) {
 
-            menuButton.setAttribute(
-                "aria-expanded",
-                "false"
-            );
+                nav.classList.remove(
+                    "active"
+                );
+
+            }
+
+            if (menuButton) {
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuButton.setAttribute(
+                    "aria-label",
+                    "Abrir menu"
+                );
+
+            }
 
         }
 
     }
 );
-
 
 
 /* ==================================================
@@ -227,6 +257,63 @@ newsLinks.forEach(link => {
             alert(
                 "Em breve teremos mais conteúdos para você!"
             );
+
+        }
+    );
+
+});
+
+
+/* ==================================================
+   ACESSIBILIDADE - FOCO AO NAVEGAR
+================================================== */
+
+const internalLinks =
+    document.querySelectorAll(
+        'a[href^="#"]'
+    );
+
+
+internalLinks.forEach(link => {
+
+    link.addEventListener(
+        "click",
+        () => {
+
+            const destino =
+                link.getAttribute("href");
+
+            if (
+                destino &&
+                destino !== "#"
+            ) {
+
+                const elemento =
+                    document.querySelector(
+                        destino
+                    );
+
+                if (elemento) {
+
+                    setTimeout(
+                        () => {
+
+                            elemento.setAttribute(
+                                "tabindex",
+                                "-1"
+                            );
+
+                            elemento.focus({
+                                preventScroll: true
+                            });
+
+                        },
+                        500
+                    );
+
+                }
+
+            }
 
         }
     );
